@@ -184,12 +184,12 @@ class EntryController extends Controller
                 'fields_data' => $fieldsData,
             ];
 
-            if (isset($validated['show_from']) && $validated['show_from'] !== '') {
-                $updateData['show_from'] = Carbon::parse($validated['show_from']);
+            if (array_key_exists('show_from', $validated)) {
+                $updateData['show_from'] = $validated['show_from'] ? Carbon::parse($validated['show_from']) : null;
             }
 
-            if (isset($validated['show_until']) && $validated['show_until'] !== '') {
-                $updateData['show_until'] = Carbon::parse($validated['show_until']);
+            if (array_key_exists('show_until', $validated)) {
+                $updateData['show_until'] = $validated['show_until'] ? Carbon::parse($validated['show_until']) : null;
             }
 
             $contest->quizEntries()->where('id', $entry)->update($updateData);

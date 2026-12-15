@@ -338,6 +338,32 @@ describe('EntryController', function () {
             expect($updated->show_from)->not()->toBeNull();
             expect($updated->show_until)->not()->toBeNull();
         });
+
+        it('clears show dates when sent as null', function () {
+            $contest = Contest::factory()->create(['type' => ContestType::QUIZ]);
+            $entry = QuizEntry::factory()->create([
+                'contest_id' => $contest->id,
+                'show_from' => '2026-01-01 00:00:00',
+                'show_until' => '2026-12-31 23:59:59',
+            ]);
+
+            $response = $this->actingAs($this->admin)->patch("/admin/contests/{$contest->id}/entries/{$entry->id}", [
+                'title' => 'Updated',
+                'question' => 'Q?',
+                'options' => [
+                    ['text' => 'A', 'is_correct' => true],
+                    ['text' => 'B', 'is_correct' => false],
+                ],
+                'type' => 'single',
+                'show_from' => null,
+                'show_until' => null,
+            ]);
+
+            $response->assertRedirect();
+            $updated = $entry->fresh();
+            expect($updated->show_from)->toBeNull();
+            expect($updated->show_until)->toBeNull();
+        });
     });
 
     describe('destroy', function () {
