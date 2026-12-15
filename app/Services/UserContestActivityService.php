@@ -63,6 +63,23 @@ final readonly class UserContestActivityService
     }
 
     /**
+     * Get the user's quiz answers in a contest, keyed by quiz entry id.
+     *
+     * @return \Illuminate\Support\Collection<int|string, array{selected_options: array<string, mixed>, is_correct: bool}>
+     */
+    public function getQuizAnswersByContest(User $user, int $contestId): Collection
+    {
+        return $user->quizAnswers()
+            ->whereHas('quizEntry', fn ($query) => $query->where('contest_id', $contestId))
+            ->get()
+            ->keyBy('quiz_entry_id')
+            ->map(fn (QuizAnswer $answer) => [
+                'selected_options' => $answer->selected_options ?? [],
+                'is_correct' => (bool) $answer->is_correct,
+            ]);
+    }
+
+    /**
      * Get the user's answer for a specific quiz entry.
      */
     public function getUserAnswerForQuizEntry(User $user, QuizEntry $entry): ?QuizAnswer

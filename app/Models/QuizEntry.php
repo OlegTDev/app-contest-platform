@@ -125,4 +125,15 @@ class QuizEntry extends Model
                 ->orWhere('show_until', '>=', now());
         });
     }
+
+    /**
+     * Scope: entries whose display window has already started (including expired ones).
+     */
+    public function scopeStarted($query): void
+    {
+        $query->where(function ($q): void {
+            $q->whereNull('show_from')
+                ->orWhere('show_from', '<=', now());
+        });
+    }
 }

@@ -16,6 +16,7 @@ final readonly class QuizActivityDTO implements Arrayable
     /**
      * @param  array<int, array{id: string, text: string, is_correct: bool}>|null  $options
      * @param  array<int, array{id: int, file_name: string, file_url: string, file_type: string, file_extension: string, file_size: int|null, is_main: bool}>  $media
+     * @param  array<int, string>|null  $selectedOptions
      */
     public function __construct(
         public int $id,
@@ -28,6 +29,9 @@ final readonly class QuizActivityDTO implements Arrayable
         public bool $isAnswered,
         public array $media,
         public string $createdAt,
+        public bool $isExpired = false,
+        public ?array $selectedOptions = null,
+        public ?bool $isCorrect = null,
         public string $type = 'quiz',
     ) {}
 
@@ -36,17 +40,21 @@ final readonly class QuizActivityDTO implements Arrayable
      *
      * @param  \Illuminate\Database\Eloquent\Collection<int, QuizEntry>  $entries
      * @param  array<int, int>  $answeredEntryIds
+     * @param  array<int, array{selected_options: array<int, string>, is_correct: bool}>  $userAnswers
      * @return Collection<int, self>
      */
-    public static function collection(Collection $entries, array $answeredEntryIds = []): Collection
+    public static function collection(Collection $entries, array $answeredEntryIds = [], array $userAnswers = []): Collection
     {
-        return $entries->map(fn (QuizEntry $entry): self => self::from($entry, $answeredEntryIds));
+        return $entries->map(fn (QuizEntry $entry): self => self::from($entry, $answeredEntryIds, $userAnswers));
     }
 
     /**
      * Create DTO from model.
+     *
+     * @param  array<int, int>  $answeredEntryIds
+     * @param  array<int, array{selected_options: array<int, string>, is_correct: bool}>  $userAnswers
      */
-    public static function from(QuizEntry $entry, array $answeredEntryIds = []): self
+    public static function from(QuizEntry $entry, array $answeredEntryIds = [], array $userAnswers = []): self
     {
         $media = $entry->media->map(function ($m) {
             return [
@@ -60,6 +68,9 @@ final readonly class QuizActivityDTO implements Arrayable
             ];
         })->toArray();
 
+        $isVisible = method_exists($entry, 'isVisible') ? $entry->isVisible() : true;
+        $answer = $userAnswers[$entry->id] ?? null;
+
         return new self(
             id: $entry->id,
             title: $entry->title,
@@ -67,10 +78,13 @@ final readonly class QuizActivityDTO implements Arrayable
             question: $entry->question,
             options: $entry->options,
             quizType: $entry->type,
-            isVisible: method_exists($entry, 'isVisible') ? $entry->isVisible() : true,
+            isVisible: $isVisible,
             isAnswered: in_array($entry->id, $answeredEntryIds, true),
             media: $media,
             createdAt: $entry->created_at !== null ? $entry->created_at->format('Y-m-d H:i') : '',
+            isExpired: ! $isVisible,
+            selectedOptions: $answer['selected_options'] ?? null,
+            isCorrect: $answer['is_correct'] ?? null,
             type: 'quiz',
         );
     }
@@ -91,6 +105,9 @@ final readonly class QuizActivityDTO implements Arrayable
             'quizType' => $this->quizType,
             'is_visible' => $this->isVisible,
             'is_answered' => $this->isAnswered,
+            'is_expired' => $this->isExpired,
+            'selected_options' => $this->selectedOptions,
+            'is_correct' => $this->isCorrect,
             'media' => $this->media,
             'created_at' => $this->createdAt,
             'type' => $this->type,

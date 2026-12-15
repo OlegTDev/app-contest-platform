@@ -26,6 +26,9 @@ export type QuizActivity = {
     quizType: string | null;
     is_visible: boolean;
     is_answered: boolean;
+    is_expired?: boolean;
+    selected_options?: string[] | null;
+    is_correct?: boolean | null;
     media: MediaItem[];
     created_at: string;
 };

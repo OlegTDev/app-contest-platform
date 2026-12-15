@@ -64,7 +64,11 @@ class ContestController extends Controller
             ? $this->userActivity->getAnsweredQuizEntryIds($user, $contest->id)->toArray()
             : [];
 
-        $data = $this->contestService->getPublicShowData($contest, $userVoteEntryIds, $viewedEntryIds, $answeredQuizEntryIds);
+        $userQuizAnswers = $user !== null && $contest->type->value === 'quiz'
+            ? $this->userActivity->getQuizAnswersByContest($user, $contest->id)->toArray()
+            : [];
+
+        $data = $this->contestService->getPublicShowData($contest, $userVoteEntryIds, $viewedEntryIds, $answeredQuizEntryIds, $userQuizAnswers);
 
         return Inertia::render('contests.show.index', [
             'contest' => $data->toArray(),

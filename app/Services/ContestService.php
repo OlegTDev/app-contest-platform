@@ -45,13 +45,14 @@ final readonly class ContestService
      * @param  array<int, int>  $userVoteEntryIds
      * @param  array<int, int>  $viewedEntryIds
      * @param  array<int, int>  $answeredQuizEntryIds
+     * @param  array<int, array{selected_options: array<int, string>, is_correct: bool}>  $userQuizAnswers
      */
-    public function getPublicShowData(Contest $contest, array $userVoteEntryIds = [], array $viewedEntryIds = [], array $answeredQuizEntryIds = []): ContestShowDTO
+    public function getPublicShowData(Contest $contest, array $userVoteEntryIds = [], array $viewedEntryIds = [], array $answeredQuizEntryIds = [], array $userQuizAnswers = []): ContestShowDTO
     {
-        $this->loadContestRelations($contest);
+        $this->loadContestRelations($contest, quizScope: 'started');
 
         if ($contest->type->value === 'quiz' && ! $contest->relationLoaded('quizEntries')) {
-            $contest->load(['quizEntries' => fn ($q) => $q->active()->orderBy('sort_order'), 'quizEntries.media']);
+            $contest->load(['quizEntries' => fn ($q) => $q->started()->orderBy('sort_order'), 'quizEntries.media']);
         } elseif ($contest->type->value !== 'quiz' && ! $contest->relationLoaded('entries')) {
             $contest->load(['entries' => fn ($q) => $q->orderBy('id')->with('user'), 'entries.media']);
         }
@@ -66,7 +67,7 @@ final readonly class ContestService
             $entries = collect($entries);
         }
 
-        $quizActivities = $quizEntries->isEmpty() ? [] : QuizActivityDTO::collection($quizEntries, $answeredQuizEntryIds)->toArray();
+        $quizActivities = $quizEntries->isEmpty() ? [] : QuizActivityDTO::collection($quizEntries, $answeredQuizEntryIds, $userQuizAnswers)->toArray();
         $votingActivities = $entries->isEmpty() ? [] : VotingActivityDTO::collection($entries, $userVoteEntryIds, $viewedEntryIds)->toArray();
 
         return new ContestShowDTO(
@@ -93,7 +94,7 @@ final readonly class ContestService
      */
     public function getAdminShowData(Contest $contest, int $userId): ContestShowDTO
     {
-        $this->loadContestRelations($contest, withMedia: true, onlyActive: false);
+        $this->loadContestRelations($contest, withMedia: true, quizScope: 'all');
 
         $quizActivities = [];
         $votingActivities = [];
@@ -110,6 +111,7 @@ final readonly class ContestService
                     'quiz_type' => $entry->type,
                     'is_scheduled' => $entry->isScheduled(),
                     'is_visible' => $entry->isVisible(),
+                    'is_expired' => ! $entry->isVisible() && $entry->show_from !== null && $entry->show_from->lte(now()),
                     'media' => $this->mapMedia($entry),
                     'created_at' => $entry->created_at?->format('Y-m-d H:i') ?? '',
                 ])
@@ -267,14 +269,16 @@ final readonly class ContestService
     /**
      * Load contest relations for public show.
      */
-    private function loadContestRelations(Contest $contest, bool $withMedia = true, bool $onlyActive = true): void
+    private function loadContestRelations(Contest $contest, bool $withMedia = true, string $quizScope = 'active'): void
     {
         $with = [];
 
         if ($contest->type->value === 'quiz') {
-            $with['quizEntries'] = function ($query) use ($onlyActive): void {
-                if ($onlyActive) {
+            $with['quizEntries'] = function ($query) use ($quizScope): void {
+                if ($quizScope === 'active') {
                     $query->active();
+                } elseif ($quizScope === 'started') {
+                    $query->started();
                 }
                 $query->orderBy('sort_order');
             };

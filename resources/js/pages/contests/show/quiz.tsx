@@ -12,7 +12,7 @@ import {
     Typography,
     message,
 } from 'antd';
-import { QuestionCircleOutlined } from '@ant-design/icons';
+import { HistoryOutlined, QuestionCircleOutlined } from '@ant-design/icons';
 import {
     result as quizResultRoute,
     submit as submitQuiz,
@@ -34,6 +34,7 @@ export default function Quiz({
     onFileClick,
 }: QuizProps): React.JSX.Element {
     const [selectedQuiz, setSelectedQuiz] = useState<QuizActivity | null>(null);
+    const [pastDrawerOpen, setPastDrawerOpen] = useState(false);
     const [quizAnswering, setQuizAnswering] = useState<number | null>(null);
     const [selectedAnswers, setSelectedAnswers] = useState<
         Record<number, string[]>
@@ -42,6 +43,9 @@ export default function Quiz({
 
     const activeQuiz =
         activities.find((quiz) => quiz.id === selectedQuiz?.id) ?? null;
+
+    const pastQuizzes = activities.filter((quiz) => quiz.is_expired);
+    const currentQuizzes = activities.filter((quiz) => !quiz.is_expired);
 
     const handleQuizAnswerSelect = (
         quizId: number,
@@ -221,6 +225,61 @@ export default function Quiz({
         );
     };
 
+    const renderPastQuestion = (quiz: QuizActivity): React.JSX.Element => {
+        const selection = quiz.selected_options ?? [];
+        const answered = quiz.is_answered;
+
+        return (
+            <Space orientation="vertical" size="small" style={{ width: '100%' }}>
+                {quiz.options?.map((option) => {
+                    const isCorrectOption = option.is_correct;
+                    const wasSelected = selection.includes(option.id);
+                    const isUserCorrect =
+                        answered && isCorrectOption && wasSelected;
+                    const isUserWrong =
+                        answered && !isCorrectOption && wasSelected;
+
+                    let color: string | undefined;
+                    let label: string | undefined;
+
+                    if (isCorrectOption) {
+                        color = 'success';
+                        label = '✓ Верный ответ';
+                    }
+                    if (isUserCorrect) {
+                        label = '✓ Ваш ответ (верный)';
+                    } else if (isUserWrong) {
+                        color = 'error';
+                        label = '✗ Ваш ответ (неверный)';
+                    }
+
+                    return (
+                        <Tag
+                            key={option.id}
+                            color={color}
+                            style={{
+                                width: '100%',
+                                textAlign: 'center',
+                                whiteSpace: 'normal',
+                            }}
+                        >
+                            {option.text}
+                            {label && ` — ${label}`}
+                        </Tag>
+                    );
+                })}
+
+                <Tag color={answered ? (quiz.is_correct ? 'success' : 'error') : 'default'}>
+                    {answered
+                        ? quiz.is_correct
+                            ? '✓ Вы ответили правильно'
+                            : '✗ Вы ответили неправильно'
+                        : 'Вы не ответили'}
+                </Tag>
+            </Space>
+        );
+    };
+
     return (
         <>
             <Card
@@ -228,15 +287,25 @@ export default function Quiz({
                     <Space>
                         <QuestionCircleOutlined style={{ color: '#1677ff' }} />
                         <span>Вопросы</span>
-                        <Tag>{activities.length}</Tag>
+                        <Tag>{currentQuizzes.length}</Tag>
                     </Space>
                 }
+                extra={
+                    pastQuizzes.length > 0 ? (
+                        <Button
+                            icon={<HistoryOutlined />}
+                            onClick={() => setPastDrawerOpen(true)}
+                        >
+                            Прошлые вопросы ({pastQuizzes.length})
+                        </Button>
+                    ) : undefined
+                }
             >
-                {activities.length === 0 ? (
+                {currentQuizzes.length === 0 ? (
                     <Empty description="Вопросов пока нет" />
                 ) : (
                     <Row gutter={[16, 16]}>
-                        {activities.map((quiz) => {
+                        {currentQuizzes.map((quiz) => {
                             const isAnswered =
                                 quiz.is_answered ||
                                 Boolean(quizResult[quiz.id]);
@@ -403,6 +472,71 @@ export default function Quiz({
                         <Card size="small" title="Описание">
                             <Paragraph>{activeQuiz.description}</Paragraph>
                         </Card>
+                    )}
+                </Space>
+            </Drawer>
+
+            <Drawer
+                title={
+                    <Space>
+                        <HistoryOutlined style={{ color: '#1677ff' }} />
+                        <span>Прошлые вопросы</span>
+                    </Space>
+                }
+                placement="right"
+                onClose={() => setPastDrawerOpen(false)}
+                open={pastDrawerOpen}
+                width={750}
+            >
+                <Space
+                    orientation="vertical"
+                    size="large"
+                    style={{ width: '100%' }}
+                >
+                    {pastQuizzes.length === 0 ? (
+                        <Empty description="Прошлых вопросов нет" />
+                    ) : (
+                        pastQuizzes.map((quiz) => (
+                            <Card
+                                key={quiz.id}
+                                size="small"
+                                title={
+                                    <Space>
+                                        <span>{quiz.title}</span>
+                                        <Tag>
+                                            {quiz.is_answered
+                                                ? 'Отвечено'
+                                                : 'Не отвечено'}
+                                        </Tag>
+                                    </Space>
+                                }
+                            >
+                                <Space
+                                    orientation="vertical"
+                                    size="middle"
+                                    style={{ width: '100%' }}
+                                >
+                                    <MediaGallery
+                                        media={quiz.media}
+                                        onFileClick={onFileClick}
+                                    />
+
+                                    {quiz.question && (
+                                        <Paragraph style={{ marginBottom: 0 }}>
+                                            {quiz.question}
+                                        </Paragraph>
+                                    )}
+
+                                    {renderPastQuestion(quiz)}
+
+                                    {quiz.description && (
+                                        <Paragraph type="secondary">
+                                            {quiz.description}
+                                        </Paragraph>
+                                    )}
+                                </Space>
+                            </Card>
+                        ))
                     )}
                 </Space>
             </Drawer>

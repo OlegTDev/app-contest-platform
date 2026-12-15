@@ -49,6 +49,7 @@ type QuizActivity = {
     quiz_type: string | null;
     is_scheduled: boolean;
     is_visible: boolean;
+    is_expired?: boolean;
     media: MediaItem[];
     created_at: string;
 };
@@ -179,7 +180,10 @@ export default function ContestShow({
                 <Space>
                     <Text strong>{title}</Text>
                     {record.is_scheduled && <Tag color="blue">Таймер</Tag>}
-                    {!record.is_visible && <Tag color="orange">Скоро</Tag>}
+                    {record.is_expired && <Tag color="volcano">Завершён</Tag>}
+                    {!record.is_visible && !record.is_expired && (
+                        <Tag color="orange">Скоро</Tag>
+                    )}
                     {(record.media?.length ?? 0) > 0 && (
                         <Tag color="geekblue">
                             <PaperClipOutlined /> {record.media.length}
