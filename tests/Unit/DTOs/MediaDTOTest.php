@@ -42,10 +42,10 @@ describe('MediaDTO', function () {
             'id', 'file_name', 'file_url', 'thumbnail_url',
             'file_type', 'file_extension', 'file_size', 'is_main', 'created_at',
         ])
-        ->and($array['file_name'])->toBe('photo.png')
-        ->and($array['file_url'])->toBe($media->file_url)
-        ->and($array['file_size'])->toBe(2048)
-        ->and($array['is_main'])->toBeFalse();
+            ->and($array['file_name'])->toBe('photo.png')
+            ->and($array['file_url'])->toBe($media->file_url)
+            ->and($array['file_size'])->toBe(2048)
+            ->and($array['is_main'])->toBeFalse();
     });
 
     it('handles null file_type with default', function () {

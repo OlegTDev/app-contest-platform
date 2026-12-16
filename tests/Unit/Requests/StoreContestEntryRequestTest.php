@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Requests\StoreContestEntryRequest;
+use Illuminate\Validation\ValidationException;
 
 describe('StoreContestEntryRequest', function () {
     describe('validation rules', function () {
@@ -58,7 +59,7 @@ describe('StoreContestEntryRequest', function () {
             $request = StoreContestEntryRequest::create('POST', '/contests/1/entries', []);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when title is empty string', function () {
@@ -67,7 +68,7 @@ describe('StoreContestEntryRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when title is not a string', function () {
@@ -76,7 +77,7 @@ describe('StoreContestEntryRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when title exceeds 255 characters', function () {
@@ -85,7 +86,7 @@ describe('StoreContestEntryRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('passes validation with title at max length', function () {
@@ -105,7 +106,7 @@ describe('StoreContestEntryRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('passes validation with description at max length', function () {
@@ -127,7 +128,7 @@ describe('StoreContestEntryRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when author_department exceeds 255 characters', function () {
@@ -137,7 +138,7 @@ describe('StoreContestEntryRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when fields_data is not an array', function () {
@@ -147,7 +148,7 @@ describe('StoreContestEntryRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
     });
 

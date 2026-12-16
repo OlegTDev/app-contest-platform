@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Requests\Settings\PasswordUpdateRequest;
+use Illuminate\Validation\ValidationException;
 
 describe('PasswordUpdateRequest', function () {
     describe('validation rules', function () {
@@ -23,7 +24,7 @@ describe('PasswordUpdateRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('requires password', function () {
@@ -32,7 +33,7 @@ describe('PasswordUpdateRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('requires password confirmation', function () {
@@ -42,7 +43,7 @@ describe('PasswordUpdateRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails when password and confirmation do not match', function () {
@@ -53,7 +54,7 @@ describe('PasswordUpdateRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails when current_password is not a string', function () {
@@ -64,7 +65,7 @@ describe('PasswordUpdateRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails when password is not a string', function () {
@@ -75,7 +76,7 @@ describe('PasswordUpdateRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
     });
 });

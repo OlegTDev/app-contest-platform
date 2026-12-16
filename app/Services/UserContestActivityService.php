@@ -65,7 +65,7 @@ final readonly class UserContestActivityService
     /**
      * Get the user's quiz answers in a contest, keyed by quiz entry id.
      *
-     * @return \Illuminate\Support\Collection<int|string, array{selected_options: array<string, mixed>, is_correct: bool}>
+     * @return Collection<int|string, array{selected_options: array<string, mixed>, is_correct: bool}>
      */
     public function getQuizAnswersByContest(User $user, int $contestId): Collection
     {

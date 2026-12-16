@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Requests\Settings\ProfileDeleteRequest;
+use Illuminate\Validation\ValidationException;
 
 describe('ProfileDeleteRequest', function () {
     describe('validation rules', function () {
@@ -17,7 +18,7 @@ describe('ProfileDeleteRequest', function () {
             $request = ProfileDeleteRequest::create('DELETE', '/settings/profile', []);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails when password is not a string', function () {
@@ -26,7 +27,7 @@ describe('ProfileDeleteRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails when password is empty string', function () {
@@ -35,7 +36,7 @@ describe('ProfileDeleteRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
     });
 });

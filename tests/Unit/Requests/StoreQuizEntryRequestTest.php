@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Requests\StoreQuizEntryRequest;
+use Illuminate\Validation\ValidationException;
 
 describe('StoreQuizEntryRequest', function () {
     describe('validation rules', function () {
@@ -122,7 +123,7 @@ describe('StoreQuizEntryRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when question is missing', function () {
@@ -136,7 +137,7 @@ describe('StoreQuizEntryRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when options are missing', function () {
@@ -147,7 +148,7 @@ describe('StoreQuizEntryRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when fewer than 2 options provided', function () {
@@ -161,7 +162,7 @@ describe('StoreQuizEntryRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when exactly 2 options provided (minimum)', function () {
@@ -191,7 +192,7 @@ describe('StoreQuizEntryRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when option text exceeds 500 characters', function () {
@@ -206,7 +207,7 @@ describe('StoreQuizEntryRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('passes validation when option text is at max length', function () {
@@ -236,7 +237,7 @@ describe('StoreQuizEntryRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when is_correct is not a boolean', function () {
@@ -251,7 +252,7 @@ describe('StoreQuizEntryRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when type is missing', function () {
@@ -265,7 +266,7 @@ describe('StoreQuizEntryRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when type is invalid', function () {
@@ -280,7 +281,7 @@ describe('StoreQuizEntryRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when sort_order is not an integer', function () {
@@ -296,7 +297,7 @@ describe('StoreQuizEntryRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when show_from has invalid date format', function () {
@@ -312,7 +313,7 @@ describe('StoreQuizEntryRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('passes validation with valid show_from date format', function () {
@@ -344,7 +345,7 @@ describe('StoreQuizEntryRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('passes validation with both valid date format dates', function () {

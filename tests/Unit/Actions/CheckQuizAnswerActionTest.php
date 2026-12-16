@@ -10,7 +10,8 @@ beforeEach(function () {
 describe('CheckQuizAnswerAction', function () {
     describe('single-answer quizzes', function () {
         it('returns true when single correct option is selected', function () {
-            $entry = new class extends QuizEntry {
+            $entry = new class extends QuizEntry
+            {
                 public array $options = [
                     ['id' => 'opt_1', 'text' => 'Wrong', 'is_correct' => false],
                     ['id' => 'opt_2', 'text' => 'Correct', 'is_correct' => true],
@@ -34,7 +35,8 @@ describe('CheckQuizAnswerAction', function () {
         });
 
         it('returns false when wrong option is selected', function () {
-            $entry = new class extends QuizEntry {
+            $entry = new class extends QuizEntry
+            {
                 public array $options = [
                     ['id' => 'opt_1', 'text' => 'Wrong', 'is_correct' => false],
                     ['id' => 'opt_2', 'text' => 'Correct', 'is_correct' => true],
@@ -57,7 +59,8 @@ describe('CheckQuizAnswerAction', function () {
         });
 
         it('returns false when multiple options are selected for single quiz', function () {
-            $entry = new class extends QuizEntry {
+            $entry = new class extends QuizEntry
+            {
                 public array $options = [
                     ['id' => 'opt_1', 'text' => 'Correct', 'is_correct' => true],
                     ['id' => 'opt_2', 'text' => 'Wrong', 'is_correct' => false],
@@ -80,7 +83,8 @@ describe('CheckQuizAnswerAction', function () {
         });
 
         it('returns false when no options are selected', function () {
-            $entry = new class extends QuizEntry {
+            $entry = new class extends QuizEntry
+            {
                 public array $options = [
                     ['id' => 'opt_1', 'text' => 'Correct', 'is_correct' => true],
                 ];
@@ -104,7 +108,8 @@ describe('CheckQuizAnswerAction', function () {
 
     describe('multi-answer quizzes', function () {
         it('returns true when all correct options are selected', function () {
-            $entry = new class extends QuizEntry {
+            $entry = new class extends QuizEntry
+            {
                 public array $options = [
                     ['id' => 'opt_1', 'text' => 'Correct 1', 'is_correct' => true],
                     ['id' => 'opt_2', 'text' => 'Correct 2', 'is_correct' => true],
@@ -128,7 +133,8 @@ describe('CheckQuizAnswerAction', function () {
         });
 
         it('returns false when only some correct options are selected', function () {
-            $entry = new class extends QuizEntry {
+            $entry = new class extends QuizEntry
+            {
                 public array $options = [
                     ['id' => 'opt_1', 'text' => 'Correct 1', 'is_correct' => true],
                     ['id' => 'opt_2', 'text' => 'Correct 2', 'is_correct' => true],
@@ -152,7 +158,8 @@ describe('CheckQuizAnswerAction', function () {
         });
 
         it('returns false when a wrong option is included', function () {
-            $entry = new class extends QuizEntry {
+            $entry = new class extends QuizEntry
+            {
                 public array $options = [
                     ['id' => 'opt_1', 'text' => 'Correct', 'is_correct' => true],
                     ['id' => 'opt_2', 'text' => 'Wrong', 'is_correct' => false],
@@ -175,7 +182,8 @@ describe('CheckQuizAnswerAction', function () {
         });
 
         it('returns true when all options are correct and all are selected', function () {
-            $entry = new class extends QuizEntry {
+            $entry = new class extends QuizEntry
+            {
                 public array $options = [
                     ['id' => 'opt_1', 'text' => 'A', 'is_correct' => true],
                     ['id' => 'opt_2', 'text' => 'B', 'is_correct' => true],
@@ -201,7 +209,8 @@ describe('CheckQuizAnswerAction', function () {
 
     describe('edge cases', function () {
         it('returns false when options is null', function () {
-            $entry = new class extends QuizEntry {
+            $entry = new class extends QuizEntry
+            {
                 public ?array $options = null;
 
                 public function getOptionsAttribute(): ?array
@@ -214,7 +223,8 @@ describe('CheckQuizAnswerAction', function () {
         });
 
         it('returns false when options is empty array', function () {
-            $entry = new class extends QuizEntry {
+            $entry = new class extends QuizEntry
+            {
                 public array $options = [];
 
                 public function getOptionsAttribute(): ?array
@@ -227,7 +237,8 @@ describe('CheckQuizAnswerAction', function () {
         });
 
         it('returns false when selected options contain unknown IDs', function () {
-            $entry = new class extends QuizEntry {
+            $entry = new class extends QuizEntry
+            {
                 public array $options = [
                     ['id' => 'opt_1', 'text' => 'Correct', 'is_correct' => true],
                 ];
@@ -249,7 +260,8 @@ describe('CheckQuizAnswerAction', function () {
         });
 
         it('handles options with mixed case is_correct values', function () {
-            $entry = new class extends QuizEntry {
+            $entry = new class extends QuizEntry
+            {
                 public array $options = [
                     ['id' => 'opt_1', 'text' => 'Correct', 'is_correct' => true],
                     ['id' => 'opt_2', 'text' => 'Wrong', 'is_correct' => false],

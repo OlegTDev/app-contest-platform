@@ -2,6 +2,7 @@
 
 use App\Actions\CheckQuizAnswerAction;
 use App\Actions\SubmitQuizAnswerAction;
+use App\Models\Contest;
 use App\Models\QuizAnswer;
 use App\Models\QuizEntry;
 use App\Models\User;
@@ -9,7 +10,7 @@ use Carbon\CarbonImmutable;
 
 beforeEach(function () {
     $this->user = User::factory()->create();
-    $this->contest = \App\Models\Contest::factory()->create();
+    $this->contest = Contest::factory()->create();
     $this->entry = QuizEntry::factory()->create([
         'contest_id' => $this->contest->id,
         'fields_data' => [

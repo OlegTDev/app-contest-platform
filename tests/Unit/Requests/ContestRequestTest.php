@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Requests\ContestRequest;
+use Illuminate\Validation\ValidationException;
 
 describe('ContestRequest', function () {
     describe('validation rules', function () {
@@ -100,7 +101,7 @@ describe('ContestRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when type is missing', function () {
@@ -109,7 +110,7 @@ describe('ContestRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when type is not a valid ContestType', function () {
@@ -119,7 +120,7 @@ describe('ContestRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when title is empty string', function () {
@@ -129,7 +130,7 @@ describe('ContestRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when title exceeds 255 characters', function () {
@@ -139,7 +140,7 @@ describe('ContestRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('passes validation with title at max length', function () {
@@ -160,7 +161,7 @@ describe('ContestRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('passes validation with description at max length', function () {
@@ -182,7 +183,7 @@ describe('ContestRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('passes validation with valid start_at date format', function () {
@@ -204,7 +205,7 @@ describe('ContestRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('passes validation with valid end_at date format', function () {
@@ -240,7 +241,7 @@ describe('ContestRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('passes validation when status is omitted (sometimes rule)', function () {
@@ -261,7 +262,7 @@ describe('ContestRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when slug contains uppercase letters', function () {
@@ -279,7 +280,7 @@ describe('ContestRequest', function () {
             ]);
 
             expect(fn () => $request2->validate($request2->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('passes validation with valid slug format', function () {
@@ -304,7 +305,7 @@ describe('ContestRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
     });
 
@@ -338,7 +339,7 @@ describe('ContestRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when project_schema label is missing', function () {
@@ -351,7 +352,7 @@ describe('ContestRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when project_schema type is missing', function () {
@@ -364,7 +365,7 @@ describe('ContestRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when project_schema required is not a boolean', function () {
@@ -377,7 +378,7 @@ describe('ContestRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('passes validation with project_schema without select_values', function () {

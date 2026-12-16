@@ -95,8 +95,8 @@ describe('UserDTO', function () {
             'position', 'city_code', 'phone', 'role',
             'created_at', 'available_roles',
         ])
-        ->and($array['city_code'])->toBe('111')
-        ->and($array['role'])->toBe(UserRole::USER->value);
+            ->and($array['city_code'])->toBe('111')
+            ->and($array['role'])->toBe(UserRole::USER->value);
     });
 
     it('handles null created_at', function () {

@@ -79,9 +79,9 @@ describe('VotingActivityDTO', function () {
             'votes_count', 'is_voted', 'is_viewed', 'fields_data',
             'media', 'created_at', 'type',
         ])
-        ->and($array['votes_count'])->toBe(15)
-        ->and($array['is_voted'])->toBeFalse()
-        ->and($array['type'])->toBe('voting');
+            ->and($array['votes_count'])->toBe(15)
+            ->and($array['is_voted'])->toBeFalse()
+            ->and($array['type'])->toBe('voting');
     });
 
     it('handles null fields_data', function () {

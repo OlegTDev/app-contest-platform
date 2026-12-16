@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Requests\QuizRequest;
+use Illuminate\Validation\ValidationException;
 
 describe('QuizRequest', function () {
     describe('validation rules', function () {
@@ -93,7 +94,7 @@ describe('QuizRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when questions are missing', function () {
@@ -102,7 +103,7 @@ describe('QuizRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when questions is empty array', function () {
@@ -112,7 +113,7 @@ describe('QuizRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when question text is missing', function () {
@@ -128,7 +129,7 @@ describe('QuizRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when question type is missing', function () {
@@ -144,7 +145,7 @@ describe('QuizRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when question type is invalid', function () {
@@ -161,7 +162,7 @@ describe('QuizRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when correct_answer is missing', function () {
@@ -177,7 +178,7 @@ describe('QuizRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when options are missing', function () {
@@ -193,7 +194,7 @@ describe('QuizRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when options item is missing', function () {
@@ -210,7 +211,7 @@ describe('QuizRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when option text exceeds 255 characters', function () {
@@ -227,7 +228,7 @@ describe('QuizRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when title exceeds 255 characters', function () {
@@ -244,7 +245,7 @@ describe('QuizRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('passes validation when title is at max length', function () {
@@ -279,7 +280,7 @@ describe('QuizRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('passes validation when description is at max length', function () {
@@ -314,7 +315,7 @@ describe('QuizRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('passes validation when question text is at max length', function () {

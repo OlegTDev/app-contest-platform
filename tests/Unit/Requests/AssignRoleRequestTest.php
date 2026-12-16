@@ -2,6 +2,7 @@
 
 use App\Http\Requests\AssignRoleRequest;
 use App\Models\User;
+use Illuminate\Validation\ValidationException;
 
 describe('AssignRoleRequest', function () {
     describe('validation rules', function () {
@@ -41,14 +42,14 @@ describe('AssignRoleRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation for missing role', function () {
             $request = AssignRoleRequest::create('PATCH', '/admin/users/1/role', []);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
     });
 
@@ -82,7 +83,7 @@ describe('AssignRoleRequest', function () {
             $request->setUserResolver(fn () => null);
 
             expect(fn () => $request->authorize())
-                ->toThrow(\Error::class);
+                ->toThrow(Error::class);
         });
     });
 });

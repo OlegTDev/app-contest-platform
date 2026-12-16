@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Requests\UpdateContestEntryRequest;
+use Illuminate\Validation\ValidationException;
 
 describe('UpdateContestEntryRequest', function () {
     describe('validation rules', function () {
@@ -48,7 +49,7 @@ describe('UpdateContestEntryRequest', function () {
             $request = UpdateContestEntryRequest::create('PATCH', '/contests/1/entries/1', []);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when title is empty string', function () {
@@ -57,7 +58,7 @@ describe('UpdateContestEntryRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when title exceeds 255 characters', function () {
@@ -66,7 +67,7 @@ describe('UpdateContestEntryRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('passes validation with title at max length', function () {
@@ -86,7 +87,7 @@ describe('UpdateContestEntryRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('passes validation with description at max length', function () {
@@ -108,7 +109,7 @@ describe('UpdateContestEntryRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when author_department exceeds 255 characters', function () {
@@ -118,7 +119,7 @@ describe('UpdateContestEntryRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when fields_data is not an array', function () {
@@ -128,7 +129,7 @@ describe('UpdateContestEntryRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('passes validation with empty fields_data array', function () {

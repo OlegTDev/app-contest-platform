@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Requests\SubmitQuizAnswerRequest;
+use Illuminate\Validation\ValidationException;
 
 describe('SubmitQuizAnswerRequest', function () {
     describe('validation rules', function () {
@@ -27,7 +28,7 @@ describe('SubmitQuizAnswerRequest', function () {
             $request = SubmitQuizAnswerRequest::create('POST', '/quiz/1/answers', []);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when selected_options is empty array', function () {
@@ -36,7 +37,7 @@ describe('SubmitQuizAnswerRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when selected_options is not an array', function () {
@@ -45,7 +46,7 @@ describe('SubmitQuizAnswerRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when selected_options contains non-string item', function () {
@@ -54,7 +55,7 @@ describe('SubmitQuizAnswerRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('fails validation when selected_options item exceeds 255 characters', function () {
@@ -63,7 +64,7 @@ describe('SubmitQuizAnswerRequest', function () {
             ]);
 
             expect(fn () => $request->validate($request->rules()))
-                ->toThrow(\Illuminate\Validation\ValidationException::class);
+                ->toThrow(ValidationException::class);
         });
 
         it('passes validation with long option strings at max length', function () {

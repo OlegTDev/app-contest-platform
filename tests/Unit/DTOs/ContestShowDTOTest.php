@@ -93,13 +93,13 @@ describe('ContestShowDTO', function () {
             'start_at', 'end_at', 'is_active', 'is_time_active',
             'is_archived', 'activities', 'leaderboard', 'can_manage', 'created_at',
         ])
-        ->and($array['start_at'])->toBe('2024-01-01 10:00')
-        ->and($array['is_active'])->toBeTrue()
-        ->and($array['is_time_active'])->toBeTrue()
-        ->and($array['is_archived'])->toBeTrue()
-        ->and($array['can_manage'])->toBeTrue()
-        ->and($array['activities'])->toHaveCount(2)
-        ->and($array['leaderboard'])->toHaveCount(1);
+            ->and($array['start_at'])->toBe('2024-01-01 10:00')
+            ->and($array['is_active'])->toBeTrue()
+            ->and($array['is_time_active'])->toBeTrue()
+            ->and($array['is_archived'])->toBeTrue()
+            ->and($array['can_manage'])->toBeTrue()
+            ->and($array['activities'])->toHaveCount(2)
+            ->and($array['leaderboard'])->toHaveCount(1);
     });
 
     it('merges quiz and voting activities into activities', function () {

@@ -1,7 +1,7 @@
 <?php
 
-use App\DTOs\AdminContestDTO;
 use App\DTOs\AdminContestAuthorDTO;
+use App\DTOs\AdminContestDTO;
 
 describe('AdminContestDTO', function () {
     it('can be created from array with all fields', function () {
@@ -109,10 +109,10 @@ describe('AdminContestDTO', function () {
             'start_at', 'end_at', 'is_active', 'quiz_entry_count',
             'entry_count', 'author', 'can_manage', 'created_at',
         ])
-        ->and($array['start_at'])->toBe('2024-01-01 10:00')
-        ->and($array['is_active'])->toBeTrue()
-        ->and($array['quiz_entry_count'])->toBe(5)
-        ->and($array['author'])->toBe(['id' => 1, 'name' => 'Author']);
+            ->and($array['start_at'])->toBe('2024-01-01 10:00')
+            ->and($array['is_active'])->toBeTrue()
+            ->and($array['quiz_entry_count'])->toBe(5)
+            ->and($array['author'])->toBe(['id' => 1, 'name' => 'Author']);
     });
 
     it('handles null description', function () {

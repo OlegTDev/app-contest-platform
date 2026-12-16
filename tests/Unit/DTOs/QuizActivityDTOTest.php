@@ -80,9 +80,9 @@ describe('QuizActivityDTO', function () {
             'quizType', 'is_visible', 'is_answered', 'media',
             'created_at', 'type',
         ])
-        ->and($array['quizType'])->toBe('multiple')
-        ->and($array['is_answered'])->toBeFalse()
-        ->and($array['type'])->toBe('quiz');
+            ->and($array['quizType'])->toBe('multiple')
+            ->and($array['is_answered'])->toBeFalse()
+            ->and($array['type'])->toBe('quiz');
     });
 
     it('handles null description', function () {

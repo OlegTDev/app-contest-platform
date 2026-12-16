@@ -23,18 +23,18 @@ it('debug: entry exists and contest exists', function () {
     // Verify entry exists
     expect(QuizEntry::find($entry->id))->not()->toBeNull();
     expect(QuizEntry::find($entry->id)->contest_id)->toBe($contest->id);
-    
+
     // Verify contest exists
     expect(Contest::find($contest->id))->not()->toBeNull();
-    
+
     // Try the route
     $response = $this->actingAs($admin)->get("/admin/contests/{$contest->id}/quizzes/{$entry->id}/edit");
-    
+
     // Dump the response
     dump([
         'status' => $response->status(),
         'content' => $response->content(),
     ]);
-    
+
     $response->assertStatus(200);
 });

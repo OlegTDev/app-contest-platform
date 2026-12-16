@@ -4,6 +4,7 @@ use App\DTOs\ContestItemDTO;
 use App\Enums\ContestType;
 use App\Models\Contest;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 
 describe('ContestItemDTO', function () {
     it('can be created from contest model', function () {
@@ -71,17 +72,17 @@ describe('ContestItemDTO', function () {
             'start_at', 'end_at', 'quiz_entry_count',
             'entry_count', 'created_at', 'is_archived', 'contest_types',
         ])
-        ->and($array['type'])->toBe('quiz')
-        ->and($array['quiz_entry_count'])->toBe(0)
-        ->and($array['is_archived'])->toBeFalse()
-        ->and($array['contest_types'])->toBe([]);
+            ->and($array['type'])->toBe('quiz')
+            ->and($array['quiz_entry_count'])->toBe(0)
+            ->and($array['is_archived'])->toBeFalse()
+            ->and($array['contest_types'])->toBe([]);
     });
 
     it('formats dates correctly', function () {
         $user = User::factory()->create();
         $contest = Contest::factory()->create([
-            'start_at' => \Carbon\CarbonImmutable::parse('2024-01-01 10:00:00'),
-            'end_at' => \Carbon\CarbonImmutable::parse('2024-01-15 18:00:00'),
+            'start_at' => CarbonImmutable::parse('2024-01-01 10:00:00'),
+            'end_at' => CarbonImmutable::parse('2024-01-15 18:00:00'),
             'user_id' => $user->id,
         ]);
 
