@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Console\Commands;
 
+use App\Enums\UserRole;
 use App\Models\User;
 use Illuminate\Console\Command;
 
@@ -20,7 +21,7 @@ final class UserAssignRoleCommand extends Command
      *
      * @var list<string>
      */
-    private const VALID_ROLES = ['admin', 'moderator', 'user'];
+    private const array VALID_ROLES = ['admin', 'moderator', 'user'];
 
     public function handle(): int
     {
@@ -28,35 +29,35 @@ final class UserAssignRoleCommand extends Command
         $role = $this->argument('role');
 
         // Validate role
-        if (! in_array($role, self::VALID_ROLES, strict: true)) {
-            $this->error(sprintf(
+        if (! \in_array($role, self::VALID_ROLES, strict: true)) {
+            $this->error(\sprintf(
                 'Invalid role "%s". Allowed values: %s',
                 $role,
                 implode(', ', self::VALID_ROLES)
             ));
 
-            return Command::FAILURE;
+            return self::FAILURE;
         }
 
         // Find user
         $user = User::where('login', $login)->first();
 
         if ($user === null) {
-            $this->error(sprintf('User with login "%s" not found.', $login));
+            $this->error(\sprintf('User with login "%s" not found.', $login));
 
-            return Command::FAILURE;
+            return self::FAILURE;
         }
 
-        $user->role = $role;
+        $user->role = UserRole::from($role);
         $user->save();
 
-        $this->info(sprintf(
+        $this->info(\sprintf(
             'Role "%s" assigned to user "%s" (ID: %d).',
             $role,
             $user->name,
             $user->id
         ));
 
-        return Command::SUCCESS;
+        return self::SUCCESS;
     }
 }

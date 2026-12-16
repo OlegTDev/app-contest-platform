@@ -59,7 +59,7 @@ final readonly class UserDTO implements Arrayable
             position: $user->position,
             cityCode: $user->city_code,
             phone: $user->phone,
-            role: $user->role instanceof UserRole ? $user->role->value : $user->role,
+            role: $user->role->value,
             createdAt: $user->created_at?->format('Y-m-d H:i') ?? '',
             availableRoles: $availableRoles,
         );

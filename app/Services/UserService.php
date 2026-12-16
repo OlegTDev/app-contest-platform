@@ -44,7 +44,7 @@ final readonly class UserService
      */
     public function assignRole(User $user, string $role): User
     {
-        $user->role = $role;
+        $user->role = UserRole::from($role);
         $user->save();
 
         return $user;

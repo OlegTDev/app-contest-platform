@@ -12,6 +12,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
+use Laravel\Fortify\Contracts\PasskeyUser;
+use Laravel\Fortify\PasskeyAuthenticatable;
+use Laravel\Fortify\TwoFactorAuthenticatable;
 use LdapRecord\Laravel\Auth\AuthenticatesWithLdap;
 use LdapRecord\Laravel\Auth\LdapAuthenticatable;
 
@@ -25,7 +28,7 @@ use LdapRecord\Laravel\Auth\LdapAuthenticatable;
  * @property string|null $city_code
  * @property string|null $phone
  * @property string $password
- * @property string $role
+ * @property UserRole $role
  * @property string|null $remember_token
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
@@ -34,12 +37,12 @@ use LdapRecord\Laravel\Auth\LdapAuthenticatable;
  */
 #[Fillable(['name', 'email', 'login', 'department', 'position', 'city_code', 'phone', 'password', 'guid', 'domain', 'role'])]
 #[Hidden(['password'])]
-class User extends Authenticatable implements LdapAuthenticatable
+class User extends Authenticatable implements LdapAuthenticatable, PasskeyUser
 {
     use AuthenticatesWithLdap;
 
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory, Notifiable, PasskeyAuthenticatable, TwoFactorAuthenticatable;
 
     /**
      * @return HasMany<Contest, $this>
