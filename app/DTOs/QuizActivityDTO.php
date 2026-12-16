@@ -68,7 +68,7 @@ final readonly class QuizActivityDTO implements Arrayable
             ];
         })->toArray();
 
-        $isVisible = method_exists($entry, 'isVisible') ? $entry->isVisible() : true;
+        $isVisible = $entry->isVisible();
         $answer = $userAnswers[$entry->id] ?? null;
 
         return new self(

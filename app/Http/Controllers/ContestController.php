@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Models\Contest;
+use App\Models\User;
 use App\Services\ContestService;
 use App\Services\UserContestActivityService;
 use Illuminate\Http\RedirectResponse;
@@ -42,29 +43,26 @@ class ContestController extends Controller
         }
 
         try {
-            if (method_exists($contest, 'loadMissing')) {
-                $contest->loadMissing($contest->type->value === 'quiz' ? ['quizEntries', 'quizEntries.media'] : ['entries', 'entries.media', 'entries.user']);
-            } else {
-                $contest->load($contest->type->value === 'quiz' ? ['quizEntries' => fn ($q) => $q->active()->orderBy('sort_order'), 'quizEntries.media'] : ['entries' => fn ($q) => $q->orderBy('id')->with('user'), 'entries.media']);
-            }
+            $contest->loadMissing($contest->type->value === 'quiz' ? ['quizEntries', 'quizEntries.media'] : ['entries', 'entries.media', 'entries.user']);
         } catch (Throwable) {
             // ignore
         }
 
         $user = $request->user();
-        $userVoteEntryIds = $user !== null
+
+        $userVoteEntryIds = $user instanceof User
             ? $this->userActivity->getUserVoteEntryIds($user, $contest->id)->toArray()
             : [];
 
-        $viewedEntryIds = $user !== null
+        $viewedEntryIds = $user instanceof User
             ? $this->userActivity->getViewedEntryIds($user, $contest->id)->toArray()
             : [];
 
-        $answeredQuizEntryIds = $user !== null
+        $answeredQuizEntryIds = $user instanceof User
             ? $this->userActivity->getAnsweredQuizEntryIds($user, $contest->id)->toArray()
             : [];
 
-        $userQuizAnswers = $user !== null && $contest->type->value === 'quiz'
+        $userQuizAnswers = $user instanceof User && $contest->type->value === 'quiz'
             ? $this->userActivity->getQuizAnswersByContest($user, $contest->id)->toArray()
             : [];
 
@@ -83,7 +81,7 @@ class ContestController extends Controller
     {
         $user = $request->user();
 
-        if ($user !== null) {
+        if ($user instanceof User) {
             $this->userActivity->markEntryAsViewed($user, $contest->id, $entryId);
         }
 

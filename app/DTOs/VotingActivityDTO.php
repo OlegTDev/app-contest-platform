@@ -17,7 +17,6 @@ final readonly class VotingActivityDTO implements Arrayable
     /**
      * @param  array<string, mixed>|null  $fieldsData
      * @param  array<int, MediaDTO>  $media
-     * @param  array<int, int>  $viewedEntryIds
      */
     public function __construct(
         public int $id,

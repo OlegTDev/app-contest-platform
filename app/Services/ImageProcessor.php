@@ -84,7 +84,7 @@ class ImageProcessor
         imagedestroy($sourceImage);
 
         $fileName = pathinfo($originalPath, PATHINFO_FILENAME);
-        $thumbName = ($fileName !== false ? $fileName : 'thumb').'_thumb.jpg';
+        $thumbName = ($fileName !== '' ? $fileName : 'thumb').'_thumb.jpg';
         $thumbPath = 'media/'.$contestId.'/thumbs/'.$thumbName;
 
         $thumbDir = dirname(Storage::disk('public')->path($thumbPath));

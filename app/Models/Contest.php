@@ -107,6 +107,8 @@ class Contest extends Model
 
     /**
      * Scope: only published contests.
+     *
+     * @param  Builder<Contest>  $query
      */
     public function scopePublished(Builder $query): void
     {
@@ -131,7 +133,7 @@ class Contest extends Model
     public function resolveRouteBinding($value, $field = null): ?self
     {
         if (is_numeric($value)) {
-            $contest = $this->find($value);
+            $contest = $this->where('id', $value)->first();
             if ($contest) {
                 return $contest;
             }
@@ -143,7 +145,7 @@ class Contest extends Model
         }
 
         if (! is_numeric($value)) {
-            $contest = $this->find($value);
+            $contest = $this->where('id', $value)->first();
             if ($contest) {
                 return $contest;
             }

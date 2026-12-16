@@ -15,15 +15,11 @@ use App\Models\ContestEntry;
 use App\Models\Media;
 use App\Models\QuizEntry;
 use App\Models\User;
-use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 
 final readonly class ContestService
 {
-    public function __construct(
-        private readonly UserContestActivityService $userActivity,
-    ) {}
-
     /**
      * Get active published contests for the public index page.
      *
@@ -57,15 +53,8 @@ final readonly class ContestService
             $contest->load(['entries' => fn ($q) => $q->orderBy('id')->with('user'), 'entries.media']);
         }
 
-        $quizEntries = $contest->relationLoaded('quizEntries') ? $contest->quizEntries : ($contest->quizEntries ?? collect());
-        if (! $quizEntries instanceof Collection) {
-            $quizEntries = collect($quizEntries);
-        }
-
-        $entries = $contest->relationLoaded('entries') ? $contest->entries : ($contest->entries ?? collect());
-        if (! $entries instanceof Collection) {
-            $entries = collect($entries);
-        }
+        $quizEntries = $contest->quizEntries;
+        $entries = $contest->entries;
 
         $quizActivities = $quizEntries->isEmpty() ? [] : QuizActivityDTO::collection($quizEntries, $answeredQuizEntryIds, $userQuizAnswers)->toArray();
         $votingActivities = $entries->isEmpty() ? [] : VotingActivityDTO::collection($entries, $userVoteEntryIds, $viewedEntryIds)->toArray();
@@ -101,7 +90,7 @@ final readonly class ContestService
 
         if ($contest->type->value === 'quiz') {
             $quizActivities = $contest->quizEntries
-                ->map(fn ($entry) => [
+                ->map(fn (QuizEntry $entry) => [
                     'id' => $entry->id,
                     'type' => 'quiz',
                     'title' => $entry->title,
@@ -118,7 +107,7 @@ final readonly class ContestService
                 ->toArray();
         } else {
             $votingActivities = $contest->entries
-                ->map(fn ($entry) => [
+                ->map(fn (ContestEntry $entry) => [
                     'id' => $entry->id,
                     'type' => 'voting',
                     'title' => $entry->title,
@@ -158,6 +147,7 @@ final readonly class ContestService
      * Get contests for the admin index page with pagination.
      *
      * @param  array<string, string|null>  $filters
+     * @return LengthAwarePaginator<int, array<string, mixed>>
      */
     public function getAdminContests(array $filters, int $userId): LengthAwarePaginator
     {
@@ -205,6 +195,8 @@ final readonly class ContestService
 
     /**
      * Get contest data for the admin edit page.
+     *
+     * @return array{id: int, title: string, type: string, status: string, slug: string|null, description: string|null, start_at: string|null, end_at: string|null, project_schema: array<mixed>}
      */
     public function getAdminEditData(Contest $contest): array
     {
@@ -292,9 +284,7 @@ final readonly class ContestService
             }
         }
 
-        if (! empty($with)) {
-            $contest->load($with);
-        }
+        $contest->load($with);
     }
 
     /**

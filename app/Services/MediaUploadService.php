@@ -54,7 +54,7 @@ class MediaUploadService
         $path = $file->storeAs('media/'.$contestId, $uniqueName, 'public');
 
         $thumbnailPath = null;
-        if ($fileType === 'image') {
+        if ($fileType === 'image' && $path !== false) {
             $thumbnailPath = $this->imageProcessor->generate($file, $path, $contestId);
         }
 

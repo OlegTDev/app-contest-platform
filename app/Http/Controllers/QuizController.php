@@ -35,7 +35,7 @@ class QuizController extends Controller
         $entries = $contest->quizEntries()
             ->orderBy('sort_order')
             ->get()
-            ->map(fn ($entry) => [
+            ->map(fn (QuizEntry $entry) => [
                 'id' => $entry->id,
                 'title' => $entry->title,
                 'description' => $entry->description,
@@ -295,9 +295,9 @@ class QuizController extends Controller
             ->orderByDesc('correct_count')
             ->limit(50)
             ->get()
-            ->map(fn ($row) => [
+            ->map(fn (QuizAnswer $row) => [
                 'user_id' => $row->user_id,
-                'correct_count' => (int) $row->correct_count,
+                'correct_count' => (int) $row->getAttribute('correct_count'),
             ]);
 
         return response()->json(['leaderboard' => $leaderboard]);

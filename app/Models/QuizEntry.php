@@ -3,8 +3,10 @@
 namespace App\Models;
 
 use App\Services\TimeWindowService;
+use Carbon\CarbonInterface;
 use Database\Factories\QuizEntryFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -19,8 +21,8 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
  * @property string|null $description
  * @property array<string, mixed>|null $fields_data
  * @property int $sort_order
- * @property Carbon|null $show_from
- * @property Carbon|null $show_until
+ * @property CarbonInterface|null $show_from
+ * @property CarbonInterface|null $show_until
  * @property Collection<int, QuizAnswer> $answers
  */
 #[Fillable(['contest_id', 'title', 'description', 'fields_data', 'sort_order', 'show_from', 'show_until'])]
@@ -114,13 +116,15 @@ class QuizEntry extends Model
 
     /**
      * Scope: only active (visible) entries.
+     *
+     * @param  Builder<QuizEntry>  $query
      */
-    public function scopeActive($query): void
+    public function scopeActive(Builder $query): void
     {
-        $query->where(function ($q): void {
+        $query->where(function (Builder $q): void {
             $q->whereNull('show_from')
                 ->orWhere('show_from', '<=', now());
-        })->where(function ($q): void {
+        })->where(function (Builder $q): void {
             $q->whereNull('show_until')
                 ->orWhere('show_until', '>=', now());
         });
@@ -128,10 +132,12 @@ class QuizEntry extends Model
 
     /**
      * Scope: entries whose display window has already started (including expired ones).
+     *
+     * @param  Builder<QuizEntry>  $query
      */
-    public function scopeStarted($query): void
+    public function scopeStarted(Builder $query): void
     {
-        $query->where(function ($q): void {
+        $query->where(function (Builder $q): void {
             $q->whereNull('show_from')
                 ->orWhere('show_from', '<=', now());
         });

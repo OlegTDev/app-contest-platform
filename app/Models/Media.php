@@ -66,6 +66,8 @@ class Media extends Model
 
     /**
      * Scope: only main media files.
+     *
+     * @param  Builder<Media>  $query
      */
     public function scopeMain(Builder $query): void
     {
