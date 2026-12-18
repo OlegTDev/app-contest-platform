@@ -19,13 +19,12 @@ export default defineConfig(({ command }) => {
       babel({
         presets: [reactCompilerPreset()],
       }),
-      ...(enableWayfinder
-        ? [
-            wayfinder({
-              formVariants: true,
-            }),
-          ]
-        : []),
+      wayfinder({
+        command: command === 'build'
+          ? "echo 'Skipping wayfinder during production build'"
+          : undefined,
+        formVariants: true,
+      }),
     ]),
     server: {
       watch: {
