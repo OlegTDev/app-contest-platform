@@ -3,8 +3,9 @@ import { wayfinder } from "@laravel/vite-plugin-wayfinder";
 import babel from "@rolldown/plugin-babel";
 import react, { reactCompilerPreset } from "@vitejs/plugin-react";
 import laravel from "laravel-vite-plugin";
-import { bunny } from "laravel-vite-plugin/fonts";
 import { defineConfig, lazyPlugins } from "vite-plus";
+
+const enableWayfinder = process.env.WAYFINDER_ENABLED !== "false";
 
 export default defineConfig(({ command }) => {
   return {
@@ -18,9 +19,13 @@ export default defineConfig(({ command }) => {
       babel({
         presets: [reactCompilerPreset()],
       }),
-      wayfinder({
-        formVariants: true,
-      }),
+      ...(enableWayfinder
+        ? [
+            wayfinder({
+              formVariants: true,
+            }),
+          ]
+        : []),
     ]),
     server: {
       watch: {
