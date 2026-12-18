@@ -136,4 +136,4 @@ npm-install-prod:
 	docker run --rm -v ./:/app -w /app node:${NODE_TAG} npm ci
 
 npm-build:
-	docker run --rm -v ./:/app -w /app node:${NODE_TAG} npm run build
+	WAYFINDER_ENABLED=false docker run --rm -v ./:/app -w /app node:${NODE_TAG} npm run build
