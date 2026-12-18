@@ -197,7 +197,8 @@ export default function ContestShow({
             dataIndex: 'question',
             key: 'question',
             ellipsis: true,
-            render: (question: string | null) => question || '—',
+            render: (question: string | null) =>
+                question ? question.replace(/<[^>]*>/g, '') || '—' : '—',
         },
         {
             title: 'Описание',

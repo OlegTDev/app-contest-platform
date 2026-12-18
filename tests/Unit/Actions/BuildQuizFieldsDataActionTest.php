@@ -1,9 +1,10 @@
 <?php
 
 use App\Actions\BuildQuizFieldsDataAction;
+use App\Services\HtmlSanitizer;
 
 beforeEach(function () {
-    $this->action = new BuildQuizFieldsDataAction;
+    $this->action = new BuildQuizFieldsDataAction(new HtmlSanitizer);
 });
 
 describe('BuildQuizFieldsDataAction', function () {

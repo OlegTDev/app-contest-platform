@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
+use App\Services\HtmlSanitizer;
+
 /**
  * Builds fields_data array from quiz card fields.
  *
@@ -11,6 +13,10 @@ namespace App\Actions;
  */
 class BuildQuizFieldsDataAction
 {
+    public function __construct(
+        private readonly HtmlSanitizer $htmlSanitizer,
+    ) {}
+
     /**
      * @param  array<int, array{text: string, is_correct: bool}>  $options
      * @return array{question?: string, options: array<int, array{id: string, text: string, is_correct: bool}>, type: string}|null
@@ -31,7 +37,7 @@ class BuildQuizFieldsDataAction
         ];
 
         if ($question !== '') {
-            $data['question'] = $question;
+            $data['question'] = $this->htmlSanitizer->sanitize($question);
         }
 
         return $data;

@@ -1,8 +1,19 @@
-import { Head, Link, useForm, usePage } from "@inertiajs/react";
-import { Button, Card, DatePicker, Form, Input, Radio, Space, Typography, message } from "antd";
-import { PlusOutlined, MinusCircleOutlined } from "@ant-design/icons";
-import dayjs from "dayjs";
-import { useState } from "react";
+import { Head, Link, useForm, usePage } from '@inertiajs/react';
+import {
+    Button,
+    Card,
+    DatePicker,
+    Form,
+    Input,
+    Radio,
+    Space,
+    Typography,
+    message,
+} from 'antd';
+import { PlusOutlined, MinusCircleOutlined } from '@ant-design/icons';
+import dayjs from 'dayjs';
+import { useState } from 'react';
+import RichTextEditor from '@/components/rich-text-editor';
 
 const { Title, Text, Paragraph } = Typography;
 
@@ -18,7 +29,7 @@ type CreateEntryForm = {
     author_department: string;
     question: string;
     options: Option[];
-    type: "single" | "multiple";
+    type: 'single' | 'multiple';
     show_from: string | null;
     show_until: string | null;
 };
@@ -33,48 +44,59 @@ type CreateEntryProps = {
     contest: ContestItem;
 };
 
-export default function CreateEntry({ contest }: CreateEntryProps): React.JSX.Element {
-    const { flash } = usePage<{ flash?: { success?: string; error?: string } }>().props;
+export default function CreateEntry({
+    contest,
+}: CreateEntryProps): React.JSX.Element {
+    const { flash } = usePage<{
+        flash?: { success?: string; error?: string };
+    }>().props;
 
-    const isQuiz = contest.type === "quiz";
+    const isQuiz = contest.type === 'quiz';
 
     const [options, setOptions] = useState<Option[]>([
-        { text: "", is_correct: false },
-        { text: "", is_correct: false },
+        { text: '', is_correct: false },
+        { text: '', is_correct: false },
     ]);
 
-    const [questionType, setQuestionType] = useState<"single" | "multiple">("single");
+    const [questionType, setQuestionType] = useState<'single' | 'multiple'>(
+        'single',
+    );
 
-    const { data, setData, post, processing, errors } = useForm<CreateEntryForm>({
-        title: "",
-        description: "",
-        author_name: "",
-        author_department: "",
-        question: "",
-        options: options,
-        type: questionType,
-        show_from: null as string | null,
-        show_until: null as string | null,
-    });
+    const { data, setData, post, processing, errors } =
+        useForm<CreateEntryForm>({
+            title: '',
+            description: '',
+            author_name: '',
+            author_department: '',
+            question: '',
+            options: options,
+            type: questionType,
+            show_from: null as string | null,
+            show_until: null as string | null,
+        });
 
     const addOption = () => {
-        const newOptions = [...options, { text: "", is_correct: false }];
+        const newOptions = [...options, { text: '', is_correct: false }];
         setOptions(newOptions);
-        setData("options", newOptions);
+        setData('options', newOptions);
     };
 
     const removeOption = (index: number) => {
         if (options.length <= 2) return;
         const newOptions = options.filter((_, i) => i !== index);
         setOptions(newOptions);
-        setData("options", newOptions);
+        setData('options', newOptions);
     };
 
-    const updateOption = (index: number, field: keyof Option, value: string | boolean) => {
+    const updateOption = (
+        index: number,
+        field: keyof Option,
+        value: string | boolean,
+    ) => {
         const newOptions = [...options];
         newOptions[index] = { ...newOptions[index], [field]: value };
         setOptions(newOptions);
-        setData("options", newOptions);
+        setData('options', newOptions);
     };
 
     const setCorrectAnswer = (index: number) => {
@@ -83,7 +105,7 @@ export default function CreateEntry({ contest }: CreateEntryProps): React.JSX.El
             is_correct: i === index,
         }));
         setOptions(newOptions);
-        setData("options", newOptions);
+        setData('options', newOptions);
     };
 
     const handleSubmit = (e: React.FormEvent) => {
@@ -111,7 +133,7 @@ export default function CreateEntry({ contest }: CreateEntryProps): React.JSX.El
             data: payload,
             preserveScroll: true,
             onSuccess: () => {
-                message.success("Карточка успешно создана");
+                message.success('Карточка успешно создана');
             },
         });
     };
@@ -120,8 +142,18 @@ export default function CreateEntry({ contest }: CreateEntryProps): React.JSX.El
         <>
             <Head title="Добавить карточку" />
 
-            <div style={{ maxWidth: "100%", margin: "0 auto", padding: "24px 0" }}>
-                <Space direction="vertical" size="large" style={{ width: "100%" }}>
+            <div
+                style={{
+                    maxWidth: '100%',
+                    margin: '0 auto',
+                    padding: '24px 0',
+                }}
+            >
+                <Space
+                    direction="vertical"
+                    size="large"
+                    style={{ width: '100%' }}
+                >
                     <Space>
                         <Link href={`/admin/contests/${contest.id}`}>
                             <Button type="text">← Назад</Button>
@@ -137,29 +169,54 @@ export default function CreateEntry({ contest }: CreateEntryProps): React.JSX.El
                     </Space>
 
                     <form onSubmit={handleSubmit}>
-                        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+                        <div
+                            style={{
+                                display: 'flex',
+                                flexDirection: 'column',
+                                gap: 16,
+                            }}
+                        >
                             <Card title="Основная информация">
-                                <Space direction="vertical" size="middle" style={{ width: "100%" }}>
+                                <Space
+                                    direction="vertical"
+                                    size="middle"
+                                    style={{ width: '100%' }}
+                                >
                                     <Form.Item
                                         label="Название"
-                                        validateStatus={errors.title ? "error" : ""}
+                                        validateStatus={
+                                            errors.title ? 'error' : ''
+                                        }
                                         help={errors.title}
                                     >
                                         <Input
                                             value={data.title}
-                                            onChange={(e) => setData("title", e.target.value)}
-                                            placeholder={isQuiz ? "Название вопроса" : "Название работы"}
+                                            onChange={(e) =>
+                                                setData('title', e.target.value)
+                                            }
+                                            placeholder={
+                                                isQuiz
+                                                    ? 'Название вопроса'
+                                                    : 'Название работы'
+                                            }
                                         />
                                     </Form.Item>
 
                                     <Form.Item
                                         label="Описание"
-                                        validateStatus={errors.description ? "error" : ""}
+                                        validateStatus={
+                                            errors.description ? 'error' : ''
+                                        }
                                         help={errors.description}
                                     >
                                         <Input.TextArea
                                             value={data.description}
-                                            onChange={(e) => setData("description", e.target.value)}
+                                            onChange={(e) =>
+                                                setData(
+                                                    'description',
+                                                    e.target.value,
+                                                )
+                                            }
                                             placeholder="Краткое описание"
                                             rows={2}
                                         />
@@ -169,17 +226,24 @@ export default function CreateEntry({ contest }: CreateEntryProps): React.JSX.El
 
                             {isQuiz ? (
                                 <Card title="Вопрос и варианты ответов">
-                                    <Space direction="vertical" size="middle" style={{ width: "100%" }}>
+                                    <Space
+                                        direction="vertical"
+                                        size="middle"
+                                        style={{ width: '100%' }}
+                                    >
                                         <Form.Item
                                             label="Текст вопроса"
-                                            validateStatus={errors.question ? "error" : ""}
+                                            validateStatus={
+                                                errors.question ? 'error' : ''
+                                            }
                                             help={errors.question}
                                         >
-                                            <Input.TextArea
+                                            <RichTextEditor
                                                 value={data.question}
-                                                onChange={(e) => setData("question", e.target.value)}
+                                                onChange={(html) =>
+                                                    setData('question', html)
+                                                }
                                                 placeholder="Введите текст вопроса"
-                                                rows={3}
                                             />
                                         </Form.Item>
 
@@ -187,53 +251,106 @@ export default function CreateEntry({ contest }: CreateEntryProps): React.JSX.El
                                             <Radio.Group
                                                 value={data.type}
                                                 onChange={(e) => {
-                                                    setQuestionType(e.target.value);
-                                                    setData("type", e.target.value);
+                                                    setQuestionType(
+                                                        e.target.value,
+                                                    );
+                                                    setData(
+                                                        'type',
+                                                        e.target.value,
+                                                    );
                                                 }}
                                             >
-                                                <Radio value="single">Один правильный ответ</Radio>
-                                                <Radio value="multiple">Несколько правильных ответов</Radio>
+                                                <Radio value="single">
+                                                    Один правильный ответ
+                                                </Radio>
+                                                <Radio value="multiple">
+                                                    Несколько правильных ответов
+                                                </Radio>
                                             </Radio.Group>
                                         </Form.Item>
 
                                         <Form.Item label="Варианты ответов">
-                                            <Space direction="vertical" style={{ width: "100%" }}>
-                                                {options.map((option, index) => (
-                                                    <Space key={index} style={{ width: "100%" }}>
-                                                        {questionType === "single" ? (
-                                                            <Radio
-                                                                checked={option.is_correct}
-                                                                onClick={() => setCorrectAnswer(index)}
-                                                            />
-                                                        ) : (
-                                                            <input
-                                                                type="checkbox"
-                                                                checked={option.is_correct}
-                                                                onChange={() =>
-                                                                    updateOption(index, "is_correct", !option.is_correct)
+                                            <Space
+                                                direction="vertical"
+                                                style={{ width: '100%' }}
+                                            >
+                                                {options.map(
+                                                    (option, index) => (
+                                                        <Space
+                                                            key={index}
+                                                            style={{
+                                                                width: '100%',
+                                                            }}
+                                                        >
+                                                            {questionType ===
+                                                            'single' ? (
+                                                                <Radio
+                                                                    checked={
+                                                                        option.is_correct
+                                                                    }
+                                                                    onClick={() =>
+                                                                        setCorrectAnswer(
+                                                                            index,
+                                                                        )
+                                                                    }
+                                                                />
+                                                            ) : (
+                                                                <input
+                                                                    type="checkbox"
+                                                                    checked={
+                                                                        option.is_correct
+                                                                    }
+                                                                    onChange={() =>
+                                                                        updateOption(
+                                                                            index,
+                                                                            'is_correct',
+                                                                            !option.is_correct,
+                                                                        )
+                                                                    }
+                                                                    style={{
+                                                                        marginTop: 8,
+                                                                    }}
+                                                                />
+                                                            )}
+                                                            <Input
+                                                                value={
+                                                                    option.text
                                                                 }
-                                                                style={{ marginTop: 8 }}
+                                                                onChange={(e) =>
+                                                                    updateOption(
+                                                                        index,
+                                                                        'text',
+                                                                        e.target
+                                                                            .value,
+                                                                    )
+                                                                }
+                                                                placeholder={`Вариант ${index + 1}`}
+                                                                style={{
+                                                                    flex: 1,
+                                                                }}
                                                             />
-                                                        )}
-                                                        <Input
-                                                            value={option.text}
-                                                            onChange={(e) => updateOption(index, "text", e.target.value)}
-                                                            placeholder={`Вариант ${index + 1}`}
-                                                            style={{ flex: 1 }}
-                                                        />
-                                                        {options.length > 2 && (
-                                                            <MinusCircleOutlined
-                                                                style={{ color: "red", marginTop: 8 }}
-                                                                onClick={() => removeOption(index)}
-                                                            />
-                                                        )}
-                                                    </Space>
-                                                ))}
+                                                            {options.length >
+                                                                2 && (
+                                                                <MinusCircleOutlined
+                                                                    style={{
+                                                                        color: 'red',
+                                                                        marginTop: 8,
+                                                                    }}
+                                                                    onClick={() =>
+                                                                        removeOption(
+                                                                            index,
+                                                                        )
+                                                                    }
+                                                                />
+                                                            )}
+                                                        </Space>
+                                                    ),
+                                                )}
                                                 <Button
                                                     type="dashed"
                                                     onClick={addOption}
                                                     icon={<PlusOutlined />}
-                                                    style={{ width: "100%" }}
+                                                    style={{ width: '100%' }}
                                                 >
                                                     Добавить вариант
                                                 </Button>
@@ -243,27 +360,49 @@ export default function CreateEntry({ contest }: CreateEntryProps): React.JSX.El
                                 </Card>
                             ) : (
                                 <Card title="Информация об авторе">
-                                    <Space direction="vertical" size="middle" style={{ width: "100%" }}>
+                                    <Space
+                                        direction="vertical"
+                                        size="middle"
+                                        style={{ width: '100%' }}
+                                    >
                                         <Form.Item
                                             label="ФИО автора"
-                                            validateStatus={errors.author_name ? "error" : ""}
+                                            validateStatus={
+                                                errors.author_name
+                                                    ? 'error'
+                                                    : ''
+                                            }
                                             help={errors.author_name}
                                         >
                                             <Input
                                                 value={data.author_name}
-                                                onChange={(e) => setData("author_name", e.target.value)}
+                                                onChange={(e) =>
+                                                    setData(
+                                                        'author_name',
+                                                        e.target.value,
+                                                    )
+                                                }
                                                 placeholder="Иванов Иван Иванович"
                                             />
                                         </Form.Item>
 
                                         <Form.Item
                                             label="Отдел/Организация"
-                                            validateStatus={errors.author_department ? "error" : ""}
+                                            validateStatus={
+                                                errors.author_department
+                                                    ? 'error'
+                                                    : ''
+                                            }
                                             help={errors.author_department}
                                         >
                                             <Input
                                                 value={data.author_department}
-                                                onChange={(e) => setData("author_department", e.target.value)}
+                                                onChange={(e) =>
+                                                    setData(
+                                                        'author_department',
+                                                        e.target.value,
+                                                    )
+                                                }
                                                 placeholder="Отдел разработки"
                                             />
                                         </Form.Item>
@@ -272,18 +411,41 @@ export default function CreateEntry({ contest }: CreateEntryProps): React.JSX.El
                             )}
 
                             <Card title="Таймер показа">
-                                <Text type="secondary" style={{ display: "block", marginBottom: 16 }}>
-                                    Оставьте пустым, чтобы показать сразу. Заполните, чтобы скрыть до определённого времени.
+                                <Text
+                                    type="secondary"
+                                    style={{
+                                        display: 'block',
+                                        marginBottom: 16,
+                                    }}
+                                >
+                                    Оставьте пустым, чтобы показать сразу.
+                                    Заполните, чтобы скрыть до определённого
+                                    времени.
                                 </Text>
-                                <Space direction="vertical" size="middle" style={{ width: "100%" }}>
+                                <Space
+                                    direction="vertical"
+                                    size="middle"
+                                    style={{ width: '100%' }}
+                                >
                                     <Form.Item label="Показать с">
                                         <DatePicker
                                             showTime
-                                            value={data.show_from ? dayjs(data.show_from) : null}
+                                            value={
+                                                data.show_from
+                                                    ? dayjs(data.show_from)
+                                                    : null
+                                            }
                                             onChange={(date) => {
-                                                setData("show_from", date ? date.format("YYYY-MM-DD HH:mm:ss") : null);
+                                                setData(
+                                                    'show_from',
+                                                    date
+                                                        ? date.format(
+                                                              'YYYY-MM-DD HH:mm:ss',
+                                                          )
+                                                        : null,
+                                                );
                                             }}
-                                            style={{ width: "100%" }}
+                                            style={{ width: '100%' }}
                                             placeholder="Начало показа"
                                         />
                                     </Form.Item>
@@ -291,11 +453,22 @@ export default function CreateEntry({ contest }: CreateEntryProps): React.JSX.El
                                     <Form.Item label="Показать до">
                                         <DatePicker
                                             showTime
-                                            value={data.show_until ? dayjs(data.show_until) : null}
+                                            value={
+                                                data.show_until
+                                                    ? dayjs(data.show_until)
+                                                    : null
+                                            }
                                             onChange={(date) => {
-                                                setData("show_until", date ? date.format("YYYY-MM-DD HH:mm:ss") : null);
+                                                setData(
+                                                    'show_until',
+                                                    date
+                                                        ? date.format(
+                                                              'YYYY-MM-DD HH:mm:ss',
+                                                          )
+                                                        : null,
+                                                );
                                             }}
-                                            style={{ width: "100%" }}
+                                            style={{ width: '100%' }}
                                             placeholder="Конец показа"
                                         />
                                     </Form.Item>
@@ -311,7 +484,9 @@ export default function CreateEntry({ contest }: CreateEntryProps): React.JSX.El
                                     >
                                         Создать карточку
                                     </Button>
-                                    <Link href={`/admin/contests/${contest.id}`}>
+                                    <Link
+                                        href={`/admin/contests/${contest.id}`}
+                                    >
                                         <Button>Отмена</Button>
                                     </Link>
                                 </Space>

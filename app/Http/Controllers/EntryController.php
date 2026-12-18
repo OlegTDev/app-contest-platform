@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Models\Contest;
+use App\Services\HtmlSanitizer;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -32,7 +33,7 @@ class EntryController extends Controller
     /**
      * Store a newly created entry.
      */
-    public function store(Request $request, Contest $contest): RedirectResponse
+    public function store(Request $request, Contest $contest, HtmlSanitizer $htmlSanitizer): RedirectResponse
     {
         $this->canManageContest($contest);
 
@@ -60,7 +61,7 @@ class EntryController extends Controller
             ]);
 
             $fieldsData = [
-                'question' => $validated['question'],
+                'question' => $htmlSanitizer->sanitize($validated['question']),
                 'options' => array_map(function ($opt, $index) {
                     return [
                         'id' => 'opt_'.($index + 1),
@@ -138,7 +139,7 @@ class EntryController extends Controller
     /**
      * Update an entry.
      */
-    public function update(Request $request, Contest $contest, string $entry): RedirectResponse
+    public function update(Request $request, Contest $contest, string $entry, HtmlSanitizer $htmlSanitizer): RedirectResponse
     {
         $this->canManageContest($contest);
 
@@ -166,7 +167,7 @@ class EntryController extends Controller
             ]);
 
             $fieldsData = [
-                'question' => $validated['question'],
+                'question' => $htmlSanitizer->sanitize($validated['question']),
                 'options' => array_map(function ($opt, $index) {
                     return [
                         'id' => 'opt_'.($index + 1),

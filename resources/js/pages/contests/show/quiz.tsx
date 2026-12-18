@@ -347,30 +347,7 @@ export default function Quiz({
                                                         }}
                                                     />
                                                 </div>
-                                            ) : (
-                                                <div
-                                                    style={{
-                                                        height: 120,
-                                                        background: '#f0f5ff',
-                                                        display: 'flex',
-                                                        alignItems: 'center',
-                                                        justifyContent:
-                                                            'center',
-                                                        padding: '16px',
-                                                    }}
-                                                >
-                                                    <Text
-                                                        type="secondary"
-                                                        style={{
-                                                            fontSize: 13,
-                                                            textAlign: 'center',
-                                                        }}
-                                                    >
-                                                        {quiz.question ??
-                                                            quiz.title}
-                                                    </Text>
-                                                </div>
-                                            )
+                                            ) : undefined
                                         }
                                     >
                                         <Space
@@ -385,13 +362,21 @@ export default function Quiz({
                                             </Title>
 
                                             {quiz.question && (
-                                                <Paragraph
-                                                    type="secondary"
-                                                    ellipsis={{ rows: 2 }}
-                                                    style={{ marginBottom: 8 }}
-                                                >
-                                                    {quiz.question}
-                                                </Paragraph>
+                                                <div
+                                                    style={{
+                                                        marginBottom: 8,
+                                                        fontSize: 14,
+                                                        color: '#00000073',
+                                                        display: '-webkit-box',
+                                                        WebkitLineClamp: 2,
+                                                        WebkitBoxOrient:
+                                                            'vertical',
+                                                        overflow: 'hidden',
+                                                    }}
+                                                    dangerouslySetInnerHTML={{
+                                                        __html: quiz.question,
+                                                    }}
+                                                />
                                             )}
 
                                             {isAnswered ? (
@@ -463,10 +448,18 @@ export default function Quiz({
                                 size="middle"
                                 style={{ width: '100%' }}
                             >
-                                <Paragraph style={{ marginBottom: 0 }}>
-                                    {activeQuiz.question ??
-                                        'Выберите правильный ответ'}
-                                </Paragraph>
+                                <div
+                                    style={{
+                                        marginBottom: 0,
+                                        lineHeight: 1.6,
+                                        fontSize: 15,
+                                    }}
+                                    dangerouslySetInnerHTML={{
+                                        __html:
+                                            activeQuiz.question ??
+                                            'Выберите правильный ответ',
+                                    }}
+                                />
                                 {renderQuestion(activeQuiz)}
                             </Space>
                         </Card>
@@ -526,9 +519,16 @@ export default function Quiz({
                                     />
 
                                     {quiz.question && (
-                                        <Paragraph style={{ marginBottom: 0 }}>
-                                            {quiz.question}
-                                        </Paragraph>
+                                        <div
+                                            style={{
+                                                marginBottom: 0,
+                                                lineHeight: 1.6,
+                                                fontSize: 15,
+                                            }}
+                                            dangerouslySetInnerHTML={{
+                                                __html: quiz.question,
+                                            }}
+                                        />
                                     )}
 
                                     {renderPastQuestion(quiz)}
