@@ -39,7 +39,6 @@ export default function Quiz({
     const [selectedAnswers, setSelectedAnswers] = useState<
         Record<number, string[]>
     >({});
-    const [quizResult] = useState<Record<number, { is_correct: boolean }>>({});
 
     const activeQuiz =
         activities.find((quiz) => quiz.id === selectedQuiz?.id) ?? null;
@@ -104,7 +103,7 @@ export default function Quiz({
     };
 
     const renderQuestion = (quiz: QuizActivity): React.JSX.Element => {
-        const isAnswered = quiz.is_answered || Boolean(quizResult[quiz.id]);
+        const isAnswered = quiz.is_answered;
         const isAnswering = quizAnswering === quiz.id;
         const selection = selectedAnswers[quiz.id] ?? [];
 
@@ -186,7 +185,9 @@ export default function Quiz({
                 style={{ width: '100%' }}
             >
                 {quiz.options?.map((option) => {
-                    const isSelected = selection.includes(option.id);
+                    const isSelected = (quiz.selected_options ?? []).includes(
+                        option.id,
+                    );
                     const isCorrect = option.is_correct;
                     let tagColor: string | undefined;
 
@@ -212,14 +213,8 @@ export default function Quiz({
                         </Tag>
                     );
                 })}
-                <Tag
-                    color={
-                        quizResult[quiz.id]?.is_correct ? 'success' : 'error'
-                    }
-                >
-                    {quizResult[quiz.id]?.is_correct
-                        ? '✓ Правильно'
-                        : '✗ Неправильно'}
+                <Tag color={quiz.is_correct ? 'success' : 'error'}>
+                    {quiz.is_correct ? '✓ Правильно' : '✗ Неправильно'}
                 </Tag>
             </Space>
         );
@@ -230,7 +225,11 @@ export default function Quiz({
         const answered = quiz.is_answered;
 
         return (
-            <Space orientation="vertical" size="small" style={{ width: '100%' }}>
+            <Space
+                orientation="vertical"
+                size="small"
+                style={{ width: '100%' }}
+            >
                 {quiz.options?.map((option) => {
                     const isCorrectOption = option.is_correct;
                     const wasSelected = selection.includes(option.id);
@@ -269,7 +268,15 @@ export default function Quiz({
                     );
                 })}
 
-                <Tag color={answered ? (quiz.is_correct ? 'success' : 'error') : 'default'}>
+                <Tag
+                    color={
+                        answered
+                            ? quiz.is_correct
+                                ? 'success'
+                                : 'error'
+                            : 'default'
+                    }
+                >
                     {answered
                         ? quiz.is_correct
                             ? '✓ Вы ответили правильно'
@@ -306,10 +313,7 @@ export default function Quiz({
                 ) : (
                     <Row gutter={[16, 16]}>
                         {currentQuizzes.map((quiz) => {
-                            const isAnswered =
-                                quiz.is_answered ||
-                                Boolean(quizResult[quiz.id]);
-                            const result = quizResult[quiz.id];
+                            const isAnswered = quiz.is_answered;
 
                             return (
                                 <Col xs={24} sm={12} lg={8} key={quiz.id}>
@@ -393,12 +397,12 @@ export default function Quiz({
                                             {isAnswered ? (
                                                 <Tag
                                                     color={
-                                                        result?.is_correct
+                                                        quiz.is_correct
                                                             ? 'success'
                                                             : 'error'
                                                     }
                                                 >
-                                                    {result?.is_correct
+                                                    {quiz.is_correct
                                                         ? '✓ Правильно'
                                                         : '✗ Неправильно'}
                                                 </Tag>
